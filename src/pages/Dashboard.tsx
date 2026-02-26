@@ -26,6 +26,7 @@ import {
   runCommand,
   uploadImportFile
 } from "../api/ordinantiApi";
+import { ErogazioniTab } from "./ErogazioniTab";
 
 /* ── Types ─────────────────────────────────────────────────── */
 
@@ -1201,61 +1202,24 @@ export function Dashboard() {
 
         {/* EROGAZIONI TAB */}
         {tab === "erogazioni" ? (
-          <Card title="Erogazioni" subtitle="Validazione SAP e riconciliazione">
-            {renderImportPanel("erogazioni")}
-
-            {/* Filters */}
-            <div className="mt-4 flex flex-col sm:flex-row items-end gap-2">
-              <div className="flex-1 w-full">
-                <Input label="Filtro SAP" placeholder="es. Proposto, Associato..." value={sapFilter} onChange={(e) => setSapFilter(e.target.value)} />
-              </div>
-              <div className="flex-1 w-full">
-                <Input label="Stato validazione" placeholder="es. Da validare, Validato..." value={statoFilter} onChange={(e) => setStatoFilter(e.target.value)} />
-              </div>
-              <div className="flex gap-2 flex-shrink-0">
-                <Button
-                  variant="secondary"
-                  onClick={() => clearErogFilters()}
-                  disabled={!hasAnyErogFilter}
-                >
-                  Pulisci
-                </Button>
-                <Button onClick={() => reloadAll()}>Applica</Button>
-              </div>
-            </div>
-
-            {/* Data table */}
-            <div className="mt-4">
-              <Table
-                headers={["#", "Ordinante", "Data movimento", "Descrizione operazione", "Importo versato"]}
-              >
-                {erogazioniAssociateOrdinate.length === 0 ? (
-                  <tr>
-                    <td colSpan={5} className="px-4 py-8 text-center text-sm text-fg-muted">
-                      {loading ? (
-                        <div className="flex items-center justify-center gap-2">
-                          <Spinner size={16} />
-                          Caricamento...
-                        </div>
-                      ) : (
-                        "Nessuna erogazione associata trovata."
-                      )}
-                    </td>
-                  </tr>
-                ) : (
-                  erogazioniAssociateOrdinate.map((e, index) => (
-                    <tr key={e.idErogazione}>
-                      <td className="px-4 py-2.5 text-sm text-fg-muted tabular-nums">{index + 1}</td>
-                      <td className="px-4 py-2.5 text-sm font-medium text-fg">{ordinanteErogazione(e)}</td>
-                      <td className="px-4 py-2.5 text-sm text-fg-muted whitespace-nowrap">{e.dataMovimento}</td>
-                      <td className="px-4 py-2.5 text-sm text-fg-muted max-w-xs truncate">{e.descrizioneOperazione}</td>
-                      <td className="px-4 py-2.5 text-sm font-medium text-fg tabular-nums">{e.importo}</td>
-                    </tr>
-                  ))
-                )}
-              </Table>
-            </div>
-          </Card>
+          <ErogazioniTab
+            itemsErog={itemsErog}
+            itemsErogUnfiltered={itemsErogUnfiltered}
+            importFiles={importFilesBySection.erogazioni ?? []}
+            importFilesLoading={importFilesLoading.erogazioni}
+            importProgressByKey={importProgressBySection.erogazioni ?? {}}
+            importElaborazioniByKey={importElaborazioniBySection.erogazioni ?? {}}
+            ordinantiById={ordinantiById}
+            promesseById={promesseById}
+            loading={loading}
+            importing={importing}
+            err={err}
+            setErr={setErr}
+            setImporting={setImporting}
+            reloadAll={reloadAll}
+            loadImportFiles={loadImportFiles}
+            patchErogazione={onPatchErog}
+          />
         ) : null}
 
         {tab === "riconciliazioni" ? (
