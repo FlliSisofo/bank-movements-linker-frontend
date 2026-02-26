@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-surface-muted text-fg font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-700;
+  }
+}
+
+@layer components {
+  .status-badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+
+  .status-badge-success {
+    @apply status-badge bg-status-success-muted text-status-success;
+  }
+
+  .status-badge-warning {
+    @apply status-badge bg-status-warning-muted text-status-warning;
+  }
+
+  .status-badge-danger {
+    @apply status-badge bg-status-danger-muted text-status-danger;
+  }
+
+  .status-badge-info {
+    @apply status-badge bg-status-info-muted text-status-info;
+  }
+
+  .status-badge-neutral {
+    @apply status-badge bg-surface-muted text-fg-muted;
+  }
+}

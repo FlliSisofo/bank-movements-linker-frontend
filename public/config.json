@@ -1,0 +1,8 @@
+{
+  "region": "eu-central-1",
+  "apiUrl": "https://oz2rkpftff.execute-api.eu-central-1.amazonaws.com/prod",
+  "cognitoDomain": "https://bank-movement-linker-456527988318-eu-central-1.auth.eu-central-1.amazoncognito.com",
+  "userPoolClientId": "7a6tiahn1pqqrmq61l7861ldnf",
+  "redirectUri": "https://dmt75bbii8mq0.cloudfront.net/callback",
+  "logoutUri": "https://dmt75bbii8mq0.cloudfront.net/"
+}
